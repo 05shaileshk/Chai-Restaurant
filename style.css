@@ -1,0 +1,2125 @@
+:root {
+  --bg-dark: #0d0705;
+  --bg-card: #1c1411;
+  --bg-light: #faf6f0;
+  --bg-warm: #f4ece1;
+  --color-brown-dark: #2c1b14;
+  --color-brown: #4a2e22;
+  --color-brown-light: #7a5343;
+  --color-cream: #faf6f0;
+  --color-gold: #c9a046;
+  --color-gold-bright: #e5b84b;
+  --color-gold-hover: #f3e5ab;
+  --color-gold-muted: #b89230;
+  --color-accent: #cb5a32;
+  --text-main: #2c1b14;
+  --text-muted: #5b5b52;
+  --text-light: #fbf8f2;
+  --text-light-muted: #a3958d;
+  --border-light: rgba(74, 46, 34, 0.12);
+  --border-dark: rgba(212, 175, 55, 0.2);
+  --font-heading: "cinzel", serif;
+  --font-body: "plus jakarta sans", sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1280px;
+  --bg-hero: radial-gradient(
+    circle at 80% 20%,
+    #2a150d 0%,
+    #150a06 45%,
+    #080403 100%
+  );
+}
+
+/* global theme */
+body,
+.navbar,
+.about-section,
+.menu-section,
+.menu-card,
+.testimonial-card,
+.why-section,
+.story-section,
+.footer {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+ul {
+  list-style: none;
+}
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.section-padding {
+  padding: 7rem o;
+}
+.label-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0 8rem;
+  font-weight: 700;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+  margin-bottom: 1rem;
+}
+.heading-primary {
+  font-family: var(--font-heading);
+  font-size: clamp (2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-brown-dark);
+  margin-bottom: 1.25rem;
+}
+.heading-light {
+  color: var(--text-light);
+}
+/* button  */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+.btn-gold {
+  background: linear-gradient(180deg, #ddb14a 0%, #c49735 100%);
+  color: #1a0d06;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  border: none;
+  box-shadow:
+    0 0 25px rgba(221, 177, 74, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+.btn-gold:hover {
+  background: linear-gradient(180deg, #eac35d 0%, #ddb14a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(221, 177, 74, 0.65);
+}
+.btn-outline-light {
+  border-color: rgba(250, 246, 240, 0.4);
+  color: var(--text-light);
+  background: transparent;
+}
+.btn-outline-light:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+  transform: translateY(-3px);
+}
+
+/* theme toggle button */
+
+.theme-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%px;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.theme-toggle-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+  transform: scale(1.05);
+}
+.theme-icon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+/* Dark Mode Icon State */
+[data-theme="dark"] .sun-icon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+[data-theme="dark"] .moon-icon {
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+/* Light Mode Icon State */
+/* ==========================================================================
+   PERFECT LIGHT THEME OVERRIDES ([data-theme="light"])
+   ========================================================================== */
+
+[data-theme="light"] {
+  --bg-dark: #F5EFEB;            /* Soft Warm Cream instead of dull grey */
+  --bg-card: #FFFFFF;            /* Pure Crisp Card background */
+  --bg-light: #FAF6F0;           /* Warm Ivory Light Background */
+  --bg-warm: #EFE7DE;            /* Soft Almond Warm Shade */
+  --color-brown-dark: #1A0D08;   /* Deep Dark Espresso Text */
+  --text-main: #1A0D08;          /* High contrast main text */
+  --text-muted: #5C4A40;         /* Soft brown muted text */
+  --text-light: #1A0D08;         /* Light sections also use Dark Espresso */
+  --text-light-muted: #6B5B52;
+  --border-dark: rgba(74, 46, 34, 0.15);
+  --border-light: rgba(74, 46, 34, 0.12);
+  --color-gold: #B88927;         /* High-contrast Gold */
+}
+
+/* 1. Body & Base */
+[data-theme="light"] body {
+  background-color: #FAF6F0 !important;
+  color: #1A0D08 !important;
+}
+
+/* 2. Fixed Navbar in Light Mode */
+[data-theme="light"] .navbar {
+  background: rgba(250, 246, 240, 0.95) !important;
+  border-bottom: 1px solid rgba(74, 46, 34, 0.12) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .nav-link {
+  color: #1A0D08 !important;
+}
+
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link.active {
+  color: #B88927 !important;
+}
+
+/* 3. All Headings Contrast Fix (No More White Text on Light Bg) */
+[data-theme="light"] .heading-primary,
+[data-theme="light"] .heading-light,
+[data-theme="light"] .hero-title,
+[data-theme="light"] .about-title,
+[data-theme="light"] .why-title,
+[data-theme="light"] .story-step-title,
+[data-theme="light"] .testimonial-author,
+[data-theme="light"] .footer-heading {
+  color: #1A0D08 !important; /* Rich Dark Espresso Brown */
+}
+
+/* 4. Subtitle Gold Tags */
+[data-theme="light"] .label-tag,
+[data-theme="light"] .about-tag {
+  color: #B88927 !important;
+}
+
+/* 5. "WHY CHAIVA" Section in Light Mode */
+[data-theme="light"] .why-section {
+  background-color: #F3ECE4 !important;
+  color: #1A0D08 !important;
+}
+
+[data-theme="light"] .why-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(74, 46, 34, 0.12) !important;
+  box-shadow: 0 10px 25px rgba(44, 27, 20, 0.06) !important;
+}
+
+[data-theme="light"] .why-desc {
+  color: #5C4A40 !important;
+}
+
+/* 6. "FROM LEAF TO CUP" (Process / Story) Section in Light Mode */
+[data-theme="light"] .story-section {
+  background-color: #EFE7DE !important;
+  color: #1A0D08 !important;
+}
+
+[data-theme="light"] .story-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(184, 137, 39, 0.25) !important;
+  box-shadow: 0 10px 25px rgba(44, 27, 20, 0.06) !important;
+}
+
+[data-theme="light"] .story-step-num {
+  color: #B88927 !important;
+  opacity: 0.3 !important;
+}
+
+[data-theme="light"] .story-card:hover .story-step-num {
+  opacity: 0.8 !important;
+}
+
+[data-theme="light"] .story-step-desc {
+  color: #5C4A40 !important;
+}
+
+/* 7. Testimonials in Light Mode */
+[data-theme="light"] .testimonial-section {
+  background-color: #FAF6F0 !important;
+}
+
+[data-theme="light"] .testimonial-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(74, 46, 34, 0.12) !important;
+  box-shadow: 0 10px 25px rgba(44, 27, 20, 0.05) !important;
+}
+
+[data-theme="light"] .testimonial-text {
+  color: #4A3E39 !important;
+}
+
+/* 8. Footer in Light Mode */
+[data-theme="light"] .footer {
+  background-color: #E8DFD4 !important;
+  color: #1A0D08 !important;
+  border-top: 1px solid rgba(74, 46, 34, 0.15) !important;
+}
+
+[data-theme="light"] .footer-tagline,
+[data-theme="light"] .footer-link,
+[data-theme="light"] .footer-bottom p {
+  color: #5C4A40 !important;
+}
+
+[data-theme="light"] .footer-link:hover {
+  color: #B88927 !important;
+}
+
+[data-theme="light"] .social-icon {
+  background: #FFFFFF !important;
+  border-color: rgba(184, 137, 39, 0.35) !important;
+  color: #B88927 !important;
+}
+
+[data-theme="light"] .social-icon svg {
+  stroke: #B88927 !important;
+}
+
+[data-theme="light"] .social-icon:hover {
+  background: #B88927 !important;
+}
+
+[data-theme="light"] .social-icon:hover svg {
+  stroke: #FFFFFF !important;
+}
+
+[data-theme="light"] .footer input[type="email"] {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(74, 46, 34, 0.2) !important;
+  color: #1A0D08 !important;
+}
+
+[data-theme="light"] .theme-toggle-btn {
+  background: rgba(74, 46, 34, 0.08) !important;
+  border-color: rgba(74, 46, 34, 0.2) !important;
+  color: #B88927 !important;
+}
+/* ==========================================================================
+   LIGHT MODE: HERO SECTION PERFECT FIX
+   ========================================================================== */
+
+/* 1. Hero Section Background ko Warm Light Cream karein */
+[data-theme="light"] .hero {
+  background-color: #FAF6F0 !important;
+  background-image: radial-gradient(circle at 80% 20%, rgba(212, 163, 56, 0.12) 0%, transparent 60%) !important;
+  color: #1A0D08 !important;
+}
+
+/* Hero Background Dark Overlay ko Light Mode mein transparent/light karein */
+[data-theme="light"] .hero-bg-overlay {
+  background: radial-gradient(
+    circle at 20% 50%,
+    rgba(212, 175, 55, 0.15) 0%,
+    transparent 60%
+  ) !important;
+}
+
+/* 2. Hero Title Text (Dark Espresso Brown on Light Cream) */
+[data-theme="light"] .hero-title {
+  color: #1A0D08 !important;
+}
+
+/* 3. Hero Tag ("THE ART OF INDIAN CHAI") */
+[data-theme="light"] .hero-content .label-tag,
+[data-theme="light"] .hero-tag {
+  color: #B88927 !important;
+}
+
+/* 4. Hero Description Paragraph */
+[data-theme="light"] .hero-desc {
+  color: #5C4A40 !important; /* Muted readable brown */
+}
+
+/* 5. Hero Outline Button ("OUR STORY") in Light Mode */
+[data-theme="light"] .btn-outline-story {
+  border: 1.5px solid rgba(74, 46, 34, 0.35) !important;
+  color: #1A0D08 !important;
+  background: transparent !important;
+}
+
+[data-theme="light"] .btn-outline-story:hover {
+  border-color: #B88927 !important;
+  color: #B88927 !important;
+  background: rgba(184, 137, 39, 0.08) !important;
+}
+
+/* 6. Hero Chai Cup Glass Shadow in Light Mode */
+[data-theme="light"] .cup-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(74, 46, 34, 0.25) 0%,
+    transparent 70%
+  ) !important;
+}
+
+/* navbar */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 7, 5, 0.95) 0%,
+    rgba(13, 7, 5, 0.85) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 160, 70, 0.12);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+.navbar-scrolled {
+  padding: 0.8rem 0;
+  background: rgba(18, 12, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-dark);
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.25em; /* Spaced luxury look */
+  color: var(--color-gold);
+  text-shadow: 0 0 20px rgba(201, 160, 70, 0.3);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #efe9e2;
+  letter-spacing: 0.03em;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* .nav-link:hover::after {
+  width: 100%;
+} */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 2.6rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 60px; /* Fully rounded pill shape */
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.btn-gold {
+  background: linear-gradient(180deg, #d4a338 0%, #b88927 100%);
+  color: #241409; /* Dark brown text */
+  border: none;
+  box-shadow:
+    0 0 35px rgba(212, 163, 56, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+.btn-gold:hover {
+  background: linear-gradient(180deg, #e2b247 0%, #c9962d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 0 45px rgba(212, 163, 56, 0.7);
+}
+.btn-outline-story {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline-story:hover {
+  border-color: #d4a338;
+  color: #d4a338;
+  background: rgba(212, 163, 56, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(212, 163, 56, 0.2);
+}
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+  color: var(--color-gold);
+}
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  z-index: 1001;
+  transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.mobile-menu.active {
+  right: 0;
+}
+.mobile-menu.nav-link {
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+}
+/* hero section */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-hero);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  overflow: hidden;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 20% 50%,
+    rgba(212, 175, 55, 0.08) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+.hero-content {
+  padding-right: 2rem;
+}
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #faf6f0;
+  margin-bottom: 1.5rem;
+}
+.hero-title span {
+  display: block;
+  color: var(--color-gold);
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: #a3959d;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container ko relative aur clean size dein */
+.chai-glass-container {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.glass-glow {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.25) 0%,
+    rgba(200, 90, 50, 0.15) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  border-radius: 50%;
+}
+.chai-cup-wrapper {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+.glass-cup {
+  position: relative;
+  width: 240px;
+  height: 300px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border-radius: 12px 12px 60px 60px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-top: 3px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 0 20px rgba(255, 255, 255, 0.2),
+    inset -10px 0 15px rgba(0, 0, 0, 0.3),
+    0 30px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.chai-liquid {
+  position: absolute;
+  bottom: 8px;
+  left: 6px;
+  right: 6px;
+  height: 82%;
+  background: linear-gradient(
+    180deg,
+    #d98236 0%,
+    #b55d20 30%,
+    #7a350c 80%,
+    #4d1f05 100%
+  );
+  border-radius: 4px 4px 50px 50px;
+  box-shadow: inset 0 10px 20px rgba(255, 230, 180, 0.3);
+}
+.chai-froth {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(180deg, #eed5b7 0%, #d9a066 100%);
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+}
+.glass-highlight-left {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 8px;
+  height: 85%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border-radius: 4px;
+  filter: blur(1px);
+}
+.glass-highlight-right {
+  position: absolute;
+  top: 20px;
+  right: 14px;
+  width: 4px;
+  height: 70%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-radius: 2px;
+}
+.glass-handle {
+  position: absolute;
+  right: 18px;
+  top: 70px;
+  width: 65px;
+  height: 140px;
+  border: 12px solid rgba(255, 255, 255, 0.25);
+  border-left: none;
+  border-radius: 0 40px 50px 0;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+.cup-shadow {
+  width: 220px;
+  height: 20px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.8) 0%,
+    transparent 70%
+  );
+  margin-top: 10px;
+  border-radius: 50%;
+}
+.steam-container {
+  position: absolute;
+  top: -80px;
+  width: 200px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+}
+.steam-line {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 80px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0)
+  );
+  border-radius: 10px;
+  filter: blur(8px);
+}
+.ingredient {
+  position: absolute;
+  z-index: 5;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+}
+
+.ing-cardamom {
+  top: 10%;
+  left: 5%;
+  width: 45px;
+}
+
+.ing-cinnamon {
+  bottom: 15%;
+  left: 0%;
+  width: 80px;
+  transform: rotate(-25deg);
+}
+.ing-star {
+  top: 15%;
+  right: 5%;
+  width: 55px;
+  transform: rotate(15deg);
+}
+
+.ing-leaf {
+  bottom: 10%;
+  right: 2%;
+  width: 60px;
+  transform: rotate(40deg);
+}
+
+.ing-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* marquee-section */
+
+.marquee-section {
+  background: var(--color-gold);
+  color: var(--color-brown-dark);
+  padding: 1.25rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10%;
+  box-shadow: 0 ps 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+}
+.marquee-track {
+  display: flex;
+  gap: 2rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.marquee-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-brown-dark);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* about section */
+
+.about-section {
+  background-color: var(--bg-light);
+  position: relative;
+  padding-top: 6rem !important;
+  padding-bottom: 6rem !important;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 520px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  font-size: 0;
+  line-height: 0;
+}
+.about-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.about-image-wrapper:hover .about-image {
+  transform: scale(1.05);
+}
+.about-image-badge {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background: rgba(18, 10, 7, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 163, 56, 0.35);
+  border-radius: 20px;
+  padding: 1.4rem 2.2rem;
+  text-align: center;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.4s ease;
+  line-height: normal;
+}
+.about-image-wrapper:hover .about-image-badge {
+  transform: translateY(-5px);
+  border-color: rgba(212, 163, 56, 0.6);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(212, 163, 56, 0.2);
+}
+/* "100%" Gold Typography */
+.badge-num {
+  font-family: "Cinzel", serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #d4a338;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 10px rgba(212, 163, 56, 0.3);
+}
+.badge-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e6dfd5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Mobile Responsive adjustment */
+@media (max-width: 768px) {
+  .about-image {
+    height: 380px;
+  }
+
+  .about-image-badge {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    padding: 1rem 1.6rem;
+  }
+
+  .badge-num {
+    font-size: 1.8rem;
+  }
+
+  .badge-text {
+    font-size: 0.68rem;
+  }
+}
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 2rem;
+}
+.label-tag {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b88927;
+  margin-bottom: 1.25rem;
+  display: inline-block;
+}
+.heading-primary {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1a0d08;
+  letter-spacing: 0.02em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.about-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #635045; /* Soft Muted Brown */
+  font-weight: 400;
+  max-width: 620px;
+}
+.about-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #635045;
+  font-weight: 400;
+  max-width: 620px;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+.stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 3rem !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  max-width: 620px;
+  margin-top: 2rem !important;
+  padding-top: 2.2rem !important;
+  border-top: 1.5px solid rgba(74, 46, 34, 0.12);
+}
+.stat-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.stat-number {
+  font-family: "Cinzel", serif !important;
+  font-size: 3.2rem !important;
+  font-weight: 800 !important;
+  color: #1a0d08 !important;
+  line-height: 1 !important;
+  margin-bottom: 0.8rem !important;
+  letter-spacing: -0.01em !important;
+}
+.stat-label {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #5c4d44 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 768px) {
+  .about-content {
+    padding-left: 0;
+  }
+
+  .heading-primary {
+    font-size: 2.2rem;
+  }
+
+  .about-desc {
+    font-size: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    padding-top: 1.8rem;
+  }
+
+  .stat-number {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.8rem !important;
+  }
+}
+
+/* chai menu section */
+
+.menu-section {
+  background-color: var(--bg-warm);
+}
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem auto;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+.menu-card {
+  background: #fbf7f2;
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  transition: var(--transition-smooth);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.menu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(44, 27, 20, 0.12);
+  border-color: var(--color-gold-muted);
+}
+.menu-img-container {
+  width: 100%;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.menu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.menu-card:hover .menu-img {
+  transform: scale(1.08);
+}
+
+.menu-card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.menu-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.menu-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.menu-price {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.menu-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.menu-card-footer {
+  margin-top: auto;
+}
+
+.btn-add-chai {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--bg-warm);
+  color: var(--color-brown-dark);
+  border: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.menu-card:hover .btn-add-chai {
+  background: var(--color-brown-dark);
+  color: var(--color-gold);
+}
+
+/* why choose us */
+
+.why-section {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  position: relative;
+  overflow: hidden;
+  padding-top: 7rem !important; /* <-- Upar se gap/space badhaya */
+  padding-bottom: 7rem !important;
+}
+
+.why-section .section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem auto !important; /* Cards aur heading ke beech gap */
+  padding-top: 1rem;
+}
+
+.why-section .heading-primary {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 800;
+  color: #faf6f0;
+  letter-spacing: 0.05em;
+  margin-bottom: 0;
+}
+.why-section .label-tag {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b88927; /* Gold tone */
+  margin-bottom: 1rem;
+}
+.heading-light {
+  color: var(--color-cream);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+.why-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+.why-card:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-5px);
+}
+.why-num {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+  display: block;
+  opacity: 0.8;
+}
+.why-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+}
+.why-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-light);
+}
+.why-desc {
+  color: var(--text-light-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* chai making story */
+.story-section {
+  background-color: #1f110b;
+
+  color: #faf6f0;
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+/* 2. Section Header (Center Aligned) */
+.story-section .section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+
+/* "THE PROCESS" Golden Tag */
+.story-section .label-tag {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c49735; /* Warm Gold */
+  margin-bottom: 1rem;
+}
+/* "FROM LEAF TO CUP" Big Bold Serif Heading */
+.story-section .heading-primary {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #faf6f0; /* Clean Off-White */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* 3. Three Columns Grid Layout */
+.story-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem;
+  align-items: stretch;
+}
+
+/* 4. Individual Step Card */
+.story-card {
+  position: relative;
+  background: rgba(36, 20, 13, 0.6);
+  border: 1px solid rgba(196, 151, 53, 0.22);
+  border-radius: 20px;
+  padding: 2.8rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Card Hover Glow Effect */
+.story-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 151, 53, 0.65);
+  background: rgba(45, 25, 17, 0.85);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(196, 151, 53, 0.15);
+}
+
+/* 5. Big Faded Step Number ("01", "02", "03") Top-Right */
+.story-step-num {
+  position: absolute;
+  top: 2rem;
+  right: 2.2rem;
+  font-family: "Cinzel", serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #8c6831;
+  opacity: 0.5;
+  line-height: 1;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+.story-card:hover .story-step-num {
+  opacity: 0.9;
+  color: #d4a338;
+}
+
+/* 6. Step Title ("SELECT", "BREW", "SERVE") */
+.story-step-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #d4a338;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+
+/* 7. Step Description */
+.story-step-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #bdb0a6;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE
+   ========================================== */
+@media (max-width: 1024px) {
+  .story-steps {
+    grid-template-columns: 1fr; /* Tablet/Mobile par single column */
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-section {
+    padding: 5rem 0;
+  }
+
+  .story-card {
+    padding: 2.2rem 1.8rem;
+  }
+
+  .story-step-num {
+    font-size: 2.4rem;
+    top: 1.8rem;
+    right: 1.8rem;
+  }
+}
+
+/* testimonial section */
+
+.testimonial-section {
+  background-color: #faf6f0;
+  padding: 7rem 0;
+  position: relative;
+}
+
+.testimonial-section .section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+.testimonial-section .label-tag {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b88927; /* Rich Mustard Gold */
+  margin-bottom: 1rem;
+}
+
+.testimonial-section .heading-primary {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1a0d08; /* Dark Espresso Brown */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* 3. 3-Column Grid for Testimonial Cards */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* 4. Individual Testimonial Card */
+.testimonial-card {
+  background: #f4efea;
+  border: 1px solid rgba(184, 137, 39, 0.25);
+  border-radius: 20px;
+  padding: 2.8rem 2.2rem 2.2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(44, 27, 20, 0.04);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+/* Card Hover Effect */
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  border-color: #b88927;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(44, 27, 20, 0.1);
+}
+
+/* 5. Golden Quotation Mark ("“") */
+.quote-icon {
+  font-family: "Cinzel", serif;
+  font-size: 3.5rem;
+  color: #c49735; /* Gold Quote */
+  line-height: 0.8;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+/* 6. Review Italicized Text */
+.testimonial-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: #4a3e39; /* Muted Charcoal Brown */
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+/* /* 7. Author Name  */
+.testimonial-author {
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1a0d08; /* Dark Espresso */
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+/* 8. Author Role ("DESIGN DIRECTOR", "TECH ENTREPRENEUR") */
+.testimonial-role {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8c7b72; /* Soft Muted Brown */
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE
+   ========================================== */
+@media (max-width: 1024px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr; /* Single column on tablet & mobile */
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-section {
+    padding: 5rem 0;
+  }
+
+  .testimonial-card {
+    padding: 2.2rem 1.8rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.98rem;
+    margin-bottom: 1.8rem;
+  }
+}
+
+/* final cta section */
+
+.cta-section {
+  position: relative;
+  padding: 9rem 0; /* Vertical height aur breathing space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  overflow: hidden;
+
+  background:
+    linear-gradient(180deg, rgba(15, 8, 5, 0.75) 0%, rgba(10, 5, 3, 0.85) 100%),
+    url("https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=1920")
+      center/cover no-repeat fixed;
+}
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Big White Serif Heading ("YOUR PERFECT CUP IS WAITING.") */
+.cta-title {
+  font-family: "Cinzel", serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #faf6f0; /* Pure Clean Off-White */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* 4. Elegant Description Subtext */
+.cta-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #e2d7ce; /* Soft Muted Warm White */
+  letter-spacing: 0.02em;
+  margin-bottom: 2.8rem;
+  max-width: 600px;
+  line-height: 1.6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 5. Glowing Gold Pill Button ("ORDER YOUR CHAI") */
+.cta-section .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ddb14a 0%, #c49735 100%);
+  color: #1a0d06; /* Dark Espresso text */
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1.1rem 2.8rem;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 0 35px rgba(221, 177, 74, 0.5),
+    0 10px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-section .btn-gold:hover {
+  background: linear-gradient(180deg, #eac35d 0%, #ddb14a 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 0 45px rgba(221, 177, 74, 0.75),
+    0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 6rem 1.5rem;
+    background-attachment: scroll; /* Mobile smooth scrolling fix */
+  }
+
+  .cta-title {
+    font-size: 2.2rem;
+  }
+
+  .cta-desc {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-section .btn-gold {
+    padding: 1rem 2.2rem;
+    font-size: 0.88rem;
+  }
+}
+/* footer section */
+.footer {
+  background-color: #0d0705; /* Deep rich espresso dark brown */
+  color: #faf6f0;
+  padding: 6rem 0 2.5rem 0;
+  border-top: 1px solid rgba(212, 163, 56, 0.15);
+  position: relative;
+}
+
+/* 2. 4-Column Footer Layout */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.6fr; /* Exact proportions from video */
+  gap: 3.5rem;
+  margin-bottom: 4.5rem;
+  align-items: flex-start;
+}
+
+/* 3. Brand Column (Logo & Tagline) */
+.footer-brand .logo {
+  font-family: "Cinzel", serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #d4a338; /* Gold Logo */
+  display: inline-block;
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.footer-tagline {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  color: #a3958d; /* Muted light ash-brown */
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+}
+
+/* Social Media Circular Buttons */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 163, 56, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #faf6f0;
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.social-icon:hover {
+  background: #d4a338;
+  color: #0d0705;
+  border-color: #d4a338;
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(212, 163, 56, 0.4);
+}
+
+/* 4. Column Headings ("NAVIGATION", "LOCATIONS", "NEWSLETTER") */
+.footer-heading {
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #d4a338; /* Warm Gold */
+  text-transform: uppercase;
+  margin-bottom: 1.6rem;
+}
+
+/* 5. Navigation & Location Lists */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer-link {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  color: #a3958d;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: #faf6f0;
+  transform: translateX(4px);
+}
+
+/* 6. Newsletter Input Field & Round Gold Button */
+.footer input[type="email"] {
+  height: 48px;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(212, 163, 56, 0.25) !important;
+  border-radius: 10px !important;
+  padding: 0 1.2rem !important;
+  color: #faf6f0 !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.92rem !important;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.footer input[type="email"]:focus {
+  border-color: #d4a338 !important;
+}
+
+.footer input[type="email"]::placeholder {
+  color: #63554d;
+}
+
+/* Circular Golden Arrow Button */
+.footer .btn-gold {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0 !important;
+  border-radius: 50% !important; /* Perfect circle like in video */
+  background: #d4a338 !important;
+  color: #0d0705 !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(212, 163, 56, 0.35) !important;
+  transition: all 0.3s ease !important;
+}
+
+.footer .btn-gold:hover {
+  background: #e5b84b !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 30px rgba(212, 163, 56, 0.6) !important;
+}
+
+/* 7. Bottom Copyright Bar */
+.footer-bottom {
+  padding-top: 2.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.88rem;
+  color: #8a7b72;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE
+   ========================================== */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 4.5rem 0 2rem 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   MASTER RESPONSIVE STYLESHEET (TABLET & MOBILE OPTIMIZATION)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TABLETS & SMALL LAPTOPS (Max-Width: 1024px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  /* Container Padding */
+  .container {
+    padding: 0 2rem;
+  }
+
+  .section-padding {
+    padding: 5.5rem 0;
+  }
+
+  /* Hero Section: Centered & Balanced */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3.5rem;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  /* About Section */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    text-align: center;
+  }
+
+  .about-image-wrapper {
+    margin: 0 auto;
+    max-width: 500px;
+    height: 460px;
+  }
+
+  .about-content {
+    padding-left: 0;
+    align-items: center;
+  }
+
+  .about-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stats-grid {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stat-item {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* Menu, Why & Story Grids */
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .story-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. STANDARD MOBILE DEVICES (Max-Width: 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Hide Desktop Nav & Enable Hamburger */
+  .nav-links,
+  .nav-cta a.btn {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    padding: 4.5rem 0;
+  }
+
+  /* Hero Adjustments */
+  .hero {
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 2.35rem;
+    line-height: 1.2;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* Hero Buttons Stack on Small Screens */
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    padding: 1rem 1.5rem !important;
+  }
+
+  /* Scale Glass Cup to prevent horizontal overflow */
+  .chai-glass-container {
+    max-width: 320px;
+    height: 340px;
+  }
+
+  .chai-cup-wrapper {
+    transform: scale(0.78);
+    transform-origin: center center;
+  }
+
+  /* About Image & Floating Badge */
+  .about-image-wrapper {
+    max-width: 100%;
+    height: 380px;
+  }
+
+  .about-image-badge {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    padding: 1rem 1.6rem;
+  }
+
+  .badge-num {
+    font-size: 1.75rem;
+  }
+
+  .badge-text {
+    font-size: 0.68rem;
+  }
+
+  /* Headings */
+  .heading-primary,
+  .why-section .heading-primary,
+  .story-section .heading-primary,
+  .testimonial-section .heading-primary,
+  .cta-title {
+    font-size: 2.1rem;
+  }
+
+  /* Single Column Grids for Clean Flow */
+  .menu-grid,
+  .why-grid,
+  .story-steps,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Stats Counter Grid */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.8rem !important;
+    padding-top: 1.8rem !important;
+  }
+
+  .stat-number {
+    font-size: 2.5rem !important;
+  }
+
+  /* Final CTA Fix */
+  .cta-section {
+    padding: 6rem 1.5rem;
+    background-attachment: scroll; /* Smooth scroll on mobile */
+  }
+
+  .cta-desc {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-section .btn-gold {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 4.5rem 0 2rem 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. EXTRA SMALL PHONES (Max-Width: 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1.2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .heading-primary {
+    font-size: 1.75rem;
+  }
+
+  .chai-glass-container {
+    max-width: 270px;
+    height: 300px;
+  }
+
+  .chai-cup-wrapper {
+    transform: scale(0.68);
+  }
+
+  /* Hide small floating ingredient icons on very small screens for clean visual */
+  .ingredient {
+    display: none;
+  }
+
+  .about-image-wrapper {
+    height: 320px;
+  }
+
+  .about-image-badge {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .badge-num {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHAIVA — The Art of Indian Chai</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External Stylesheet -->
+   <link rel="stylesheet" href="style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container nav-container">
+        <a href="#" class="logo">CHAIVA</a>
+
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#menu" class="nav-link">Menu</a></li>
+          <li><a href="#story" class="nav-link">Our Story</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <!-- Theme Toggle Button -->
+          <button
+            class="theme-toggle-btn"
+            id="themeToggle"
+            aria-label="Toggle Dark/Light Theme"
+          >
+            <i data-lucide="sun" class="theme-icon sun-icon"></i>
+            <i data-lucide="moon" class="theme-icon moon-icon"></i>
+          </button>
+
+          <a href="#menu" class="btn btn-gold">Order Chai</a>
+        </div>
+        <button
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Toggle-Navigation"
+        >
+          <i data-lucide="menu" id="menuIcon"></i>
+        </button>
+      </div>
+      <!-- Mobile drawer menu -->
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="nav-link mobile-link">Home</a>
+        <a href="#about" class="nav-link mobile-link">About</a>
+        <a href="#menu" class="nav-link mobile-link">Menu</a>
+        <a href="#story" class="nav-link mobile-link">Our Story</a>
+        <a href="#contact" class="nav-link mobile-link">Contact</a>
+        <a
+          href="#menu"
+          class="btn btn-gold mobile-link"
+          style="margin-top: 1rem"
+          >Order Chai</a
+        >
+      </div>
+    </nav>
+    <!-- hero section -->
+    <section class="hero" id="home">
+      <div class="hero-bg-overlay"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <!-- left content -->
+          <div class="hero-content">
+            <span class="label-tag hero-elem">THE ART IF INDIAN CHAI</span>
+            <h1 class="hero-title hero-elem">
+              A CUP OF CHAI,<span>A moment of joy.</span>
+            </h1>
+            <p class="hero-desc hero-elem">
+              From aromatic spices to perfectly brewed tea, every cup is crafted
+              to bring warmth, comfort and a little joy to your day.
+            </p>
+            <div class="hero-cta hero-elem">
+              <a href="#menu" class="btn btn-gold">Explore Our Chai</a>
+              <a href="#about" class="btn btn-outline-light">Our Story</a>
+            </div>
+          </div>
+
+          <!-- Right visual component -->
+
+          <div class="hero-visual">
+            <div class="chai-glass-container" id="heroVisualContainer">
+              <div class="glass-grow"></div>
+
+              <!-- steam lines -->
+              <div class="steam-containeer">
+                <div class="steam-line" style="left: 30"></div>
+                <div class="steam-line" style="left: 50"></div>
+                <div class="steam-line" style="left: 70"></div>
+              </div>
+              <!-- glass cup -->
+              <div class="chai-cup-wrapper" id="chaiCup">
+                <div class="glass-cup">
+                  <div class="glass-heighlight-left"></div>
+                  <div class="glass-heighlight-right"></div>
+                  <div class="chai-liquid">
+                    <div class="chai-froth"></div>
+                  </div>
+                </div>
+                <div class="glass-handle"></div>
+                <div class="cup-shadow"></div>
+              </div>
+              <!-- floating ingredients -->
+              <div class="ingredient ing-cardamom float-item">
+                <svg class="ing-svg" viewBox="0 0 50 50" fill="none">
+                  <ellipse
+                    cx="25"
+                    cy="25"
+                    rx="15"
+                    ry="22"
+                    fill="#5B7039"
+                    transform="rotate(-15 25 25)"
+                  />
+                  <path
+                    d="M 25 5 Q 28 25 25 45"
+                    stroke="#3D4B26"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <div class="ingredient ing-cinnamon float-item">
+                <svg class="ing-svg" viewBox="0 0 100 30" fill="none">
+                  <rect
+                    x="5"
+                    y="5"
+                    width="90"
+                    height="18"
+                    rx="9"
+                    fill="#8B4513"
+                  />
+                  <rect
+                    x="10"
+                    y="8"
+                    width="80"
+                    height="12"
+                    rx="6"
+                    fill="#A0522D"
+                  />
+                  <line
+                    x1="15"
+                    y1="14"
+                    x2="85"
+                    y2="14"
+                    stroke="#663399"
+                    stroke-opacity="0.3"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <div class="ingredient ing-star float-item">
+                <svg class="ing-svg" viewBox="0 0 60 60" fill="none">
+                  <path
+                    d="M30 5 L35 22 L52 22 L38 32 L43 50 L30 38 L17 50 L22 32 L8 22 L25 22 Z"
+                    fill="#6E3A19"
+                  />
+                  <circle cx="30" cy="30" r="4" fill="#3D1E0B" />
+                </svg>
+              </div>
+              <div class="ingredient ing-leaf float-item">
+                <svg class="ing-svg" viewBox="0 0 60 40" fill="none">
+                  <path
+                    d="M 5 20 C 20 0, 45 0, 55 20 C 45 40, 20 40, 5 20 Z"
+                    fill="#2E4A21"
+                  />
+                  <path
+                    d="M 5 20 Q 30 20 55 20"
+                    stroke="#4A7336"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee section -->
+    <section class="marquee-section">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-item">
+          <span>BREW</span> <span class="marquee-dot"></span> <span>SIP</span>
+          <span class="marquee-dot"></span> <span>RELAX</span>
+          <span class="marquee-dot"></span> <span>REPEAT</span>
+          <span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-item">
+          <span>BREW</span> <span class="marquee-dot"></span> <span>SIP</span>
+          <span class="marquee-dot"></span> <span>RELAX</span>
+          <span class="marquee-dot"></span> <span>REPEAT</span>
+          <span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-item">
+          <span>BREW</span> <span class="marquee-dot"></span> <span>SIP</span>
+          <span class="marquee-dot"></span> <span>RELAX</span>
+          <span class="marquee-dot"></span> <span>REPEAT</span>
+          <span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-item">
+          <span>BREW</span> <span class="marquee-dot"></span> <span>SIP</span>
+          <span class="marquee-dot"></span> <span>RELAX</span>
+          <span class="marquee-dot"></span> <span>REPEAT</span>
+          <span class="marquee-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section class="about-section section-padding" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=1000"
+              alt="Indian Chai Preparation"
+              class="about-image"
+            />"
+            <div class="about-image-badge">
+              <div class="badge-num">100%</div>
+              <div class="badge-text">Authentic Spices</div>
+            </div>
+          </div>
+          <div class="about-content">
+            <span class="label-tag">OUR STORY</span>
+            <h2 class="heading-primary">MORE THAN TEA.<br />IT'S A FEELING.</h2>
+            <p class="about-desc">
+              CHAIVA celebrates the traditional Indian chai experience with
+              carefully selected tea leaves sourced directly from Assam and
+              Darjeeling estates, seamlessly blended with hand-ground authentic
+              spices.
+            </p>
+            <p
+              class="about-desc"
+             
+            >
+              We believe chai isn't just a beverage—it's a pause in a fast-paced
+              world, a comforting embrace, and a ritual that brings people
+              together over shared moments.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-number" data-target="10">0</div>
+                <div class="stat-label">Years of Craft</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">K+ Happy lovers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Unique Blend</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- chai Menu section -->
+    <section class="menu-section section-padding" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-tag">SELECTION</span>
+          <h2 class="heading-primary">FIND YOUR PERFECT</h2>
+        </div>
+        <div class="menu-grid">
+          <!-- cup1 -->
+          <div class="menu-card">
+            <div class="menu-img-container">
+              <img
+                src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&q=80&w=600"
+                alt="Masala Chai"
+                class="menu-img"
+              />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-title-row">
+                <h3 class="menu-title">Masala Chai</h3>
+                <span class="menu-price">₹80</span>
+              </div>
+              <p class="menu-desc">
+                Classic Indian spices infused with premium Assam tea leaves.
+              </p>
+            </div>
+            <div class="menu-card-footer">
+              <button class="btn-add-chai">
+                <i data-lucide="shopping-bag" style="width: 16px"></i> Order Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="menu-card">
+            <div class="menu-img-container">
+              <img
+                src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&q=80&w=600"
+                alt="Adrak Chai"
+                class="menu-img"
+              />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-title-row">
+                <h3 class="menu-title">Adrak Chai</h3>
+                <span class="menu-price">₹70</span>
+              </div>
+              <p class="menu-desc">
+                Fresh ginger infused tea for a bold, zesty & comforting kick.
+              </p>
+            </div>
+            <div class="menu-card-footer">
+              <button class="btn-add-chai">
+                <i data-lucide="shopping-bag" style="width: 16px"></i> Order Now
+              </button>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="menu-card">
+            <div class="menu-img-container">
+              <img
+                src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=600"
+                alt="Elaichi Chai"
+                class="menu-img"
+              />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-title-row">
+                <h3 class="menu-title">Elaichi Chai</h3>
+                <span class="menu-price">₹75</span>
+              </div>
+              <p class="menu-desc">
+                Aromatic green cardamom tea crafted for a soothing aroma.
+              </p>
+            </div>
+            <div class="menu-card-footer">
+              <button class="btn-add-chai">
+                <i data-lucide="shopping-bag" style="width: 16px"></i> Order Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="menu-card">
+            <div class="menu-img-container">
+              <img
+                src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=600"
+                alt="Cutting Chai"
+                class="menu-img"
+              />
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-title-row">
+                <h3 class="menu-title">Cutting Chai</h3>
+                <span class="menu-price">₹50</span>
+              </div>
+              <p class="menu-desc">
+                Strong, rich and refreshing. Mumbai's iconic half-cup energy
+                boost.
+              </p>
+            </div>
+            <div class="menu-card-footer">
+              <button class="btn-add-chai">
+                <i data-lucide="shopping-bag" style="width: 16px"></i> Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- why choose us -->
+
+    <section class="why-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-tag">EXCELLENCE</span>
+          <h2 class="heading-primary heading-light">WHY chaiva</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <span class="why-num">01</span>
+            <i data-lucide="leaf" class="why-icon"></i>
+            <h3 class="why-title">Fresh Ingredients</h3>
+            <p class="why-desc">
+              Authentic whole spices ground daily paired with single-estate tea
+              leaves.
+            </p>
+          </div>
+          <div class="why-card">
+            <span class="why-num">02</span>
+            <i data-lucide="flame" class="why-icon"></i>
+            <h3 class="why-title">Authentic Taste</h3>
+            <p class="why-desc">
+              Traditional Indian slow-brewing techniques passed down through
+              generations.
+            </p>
+          </div>
+
+          <div class="why-card">
+            <span class="why-num">03</span>
+            <i data-lucide="coffee" class="why-icon"></i>
+            <h3 class="why-title">Made Fresh</h3>
+            <p class="why-desc">
+              Every cup prepared fresh upon order to guarantee peak aroma and
+              warmth.
+            </p>
+          </div>
+
+          <div class="why-card">
+            <span class="why-num">04</span>
+            <i data-lucide="award" class="why-icon"></i>
+            <h3 class="why-title">Premium Quality</h3>
+            <p class="why-desc">
+              Uncompromised quality standard from farm sourcing to final
+              presentation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CHAI MAKING STORY -->
+    <section class="story-section section-padding" id="story">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-tag">THE PROCESS</span>
+          <h2 class="heading-primary heading-light">FROM LEAF TO CUP</h2>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-card">
+            <span class="story-step-num">01</span>
+            <h3 class="story-step-title">SELECT</h3>
+            <p class="story-step-desc">
+              Handpicked CTC & orthodox tea leaves selected carefully from
+              high-altitude Assam tea gardens.
+            </p>
+          </div>
+
+          <div class="story-card">
+            <span class="story-step-num">02</span>
+            <h3 class="story-step-title">BREW</h3>
+            <p class="story-step-desc">
+              Slow-simmered with farm-fresh whole milk, freshly crushed ginger,
+              and secret house spice mix.
+            </p>
+          </div>
+
+          <div class="story-card">
+            <span class="story-step-num">03</span>
+            <h3 class="story-step-title">SERVE</h3>
+            <p class="story-step-desc">
+              Poured hot into traditional clay kulhads or clear glass to
+              preserve the rich froth and aroma.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section class="testimonial-section section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="label-tag">REVIEWS</span>
+          <h2 class="heading-primary">LOVED BY CHAI LOVERS</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              CHAIVA has completely changed my evening chai ritual. The masala
+              chai is absolutely amazing and comforting.
+            </p>
+            <div>
+              <div class="testimonial-author">Riya Sharma</div>
+              <div class="testimonial-role">Design Director</div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              Simple, authentic and incredibly delicious. Every single cup feels
+              like home. Highly recommended!
+            </p>
+            <div>
+              <div class="testimonial-author">Arjun Mehta</div>
+              <div class="testimonial-role">Tech Entrepreneur</div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="quote-icon">“</div>
+            <p class="testimonial-text">
+              The perfect balance of strong tea and fragrant spices. Definitely
+              my new favorite daily spot.
+            </p>
+            <div>
+              <div class="testimonial-author">Neha Kapoor</div>
+              <div class="testimonial-role">Food Critic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA SECTION -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">YOUR PERFECT CUP IS WAITING.</h2>
+          <p class="cta-desc">
+            Take a moment. Take a sip. Make it a CHAIVA moment.
+          </p>
+          <a
+            href="#menu"
+            class="btn btn-gold"
+            style="padding: 1.2rem 2.8rem; font-size: 1rem"
+            >ORDER YOUR CHAI</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">CHAIVA</a>
+            <p class="footer-tagline">Every Sip Tells a Story.</p>
+
+            <!-- social media -->
+            <div class="social-links">
+  <!-- Instagram -->
+  <a href="#" class="social-icon" aria-label="Instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="social-icon" aria-label="Facebook">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+  </a>
+
+  <!-- Twitter / X -->
+  <a href="#" class="social-icon" aria-label="Twitter">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+    </svg>
+  </a>
+</div>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="#home" class="footer-link">Home</a></li>
+              <li><a href="#about" class="footer-link">About Us</a></li>
+              <li><a href="#menu" class="footer-link">Chai Menu</a></li>
+              <li><a href="#story" class="footer-link">Our Story</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Locations</h4>
+            <ul class="footer-links">
+              <li><a href="#" class="footer-link">Mumbai Central</a></li>
+              <li><a href="#" class="footer-link">Indiranagar, BLR</a></li>
+              <li><a href="#" class="footer-link">Connaught Place, DEL</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Newsletter</h4>
+            <p class="footer-tagline" style="margin-bottom: 1rem">
+              Subscribe for special chai blends and stories.
+            </p>
+            <div style="display: flex; gap: 0.5rem">
+              <input
+                type="email"
+                placeholder="Enter email"
+                style="
+                  padding: 0.75rem 1rem;
+                  border-radius: 8px;
+                  border: 1px solid var(--border-dark);
+                  background: var(--bg-card);
+                  color: white;
+                  width: 100%;
+                  font-family: var(--font-body);
+                "
+              />
+              <button class="btn btn-gold" style="padding: 0.75rem 1.2rem">
+                <i data-lucide="arrow-right" style="width: 16px"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 CHAIVA. All rights reserved. Crafted with warmth &
+            authentic Indian spices.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- External Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
